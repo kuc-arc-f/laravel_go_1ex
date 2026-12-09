@@ -1,0 +1,18 @@
+﻿# laravel_go_1
+
+ Version: 0.9.1
+
+ Author  :
+
+ date    : 2026/12/09
+
+ update :
+
+***
+
+Laravel Go , example
+
+* go version go1.27.0 linux/amd64
+* Linux
+
+
