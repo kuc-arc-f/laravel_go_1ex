@@ -13,7 +13,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
 	route.Post("/register", ApiAuthPhone.Register)
 	route.Post("/login", ApiAuthPhone.Login)
-	route.Post("otp/setup", ApiAuthPhone.OtpSetup)
+	route.Post("/otp/setup", ApiAuthPhone.OtpSetup)
 	route.Get("/otp/qrcode", ApiAuthPhone.OtpQRCode)
 	route.Post("/otp/verify", ApiAuthPhone.OtpVerify)
 }

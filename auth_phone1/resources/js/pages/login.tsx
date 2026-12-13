@@ -42,13 +42,24 @@ export default function Page() {
           setErrMsg(resData.message)
           return
         }
+        const json2 = JSON.parse(resData.data)
+        console.log("#json2");
+        console.log(json2);
+        const token = json2.token;
+        const userId = json2.user_id;
+        console.log("token=", token)
+        LibAuth.setCookie(Config.COOKIE_AUTH_1_KEY, userId , 30);
+        LibAuth.setCookie(Config.COOKIE_AUTH_TOKEN, token , 30);
+        location.href = "/setup_start";
+/*
         const json1 = JSON.parse(resData.data)
         console.log(json1);
         const userId = json1.uid;
         console.log("userId=", userId)
         LibAuth.setCookie(Config.COOKIE_AUTH_1_KEY, userId , 30);
         sessionStorage.setItem(Config.STORAGE_KEY_MAIL, email);
-        location.href = "/mail_verify";
+*/
+        //location.href = "/mail_verify";
       }      
       return;
     }catch(e){console.log(e)}

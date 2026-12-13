@@ -39,9 +39,14 @@ export default function Page() {
         { email: formData.email , password: formData.password }
       );
       console.log(resp);
+
       if(resp.data){
         const resData = JSON.parse(resp.data)
         console.log(resData);
+        console.log("ret=", resData.ret);
+        if(!resData.ret){
+          return;
+        }
         if(resData.ret < 0){
           alert("error")
           setErrMsg(resData.message)

@@ -6,11 +6,11 @@
 
  date    : 2026/12/12
 
- update :
+ update : 2026/12/13
 
 ***
 
-Laravel Go , auth phone example
+Laravel Go , Auth Phone example
 
 * phone app: Google Authenticator
 * go version go1.27.0 linux/amd64
