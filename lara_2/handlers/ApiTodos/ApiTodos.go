@@ -7,12 +7,11 @@ import (
 	"time"
 
 	laravel "go.laravel.com"
-	//"go.laravel.com/model"
     "go.laravel.com/db"
 	"go.laravel.com/task"    
 	"go.laravel.com/web"
-	//"app/models"
 )
+
 type NewPost struct {
     Title string `json:"title"`
     Content  string `json:"content"`
@@ -40,7 +39,7 @@ func Test1(*web.Request) *web.Response {
 
 func Add(r *web.Request) *web.Response {
     var outData = OutputRes{Ret: -1, Message: "", Data: ""}
-    form, err := r.Validate[NewPost]()
+    form, err := r.JSON[NewPost]()    
     if err != nil {
         return web.Fail(err)
     }
@@ -86,7 +85,8 @@ func List(r *web.Request) *web.Response {
 
 func Delete(r *web.Request) *web.Response {
     var outData = OutputRes{Ret: -1, Message: "", Data: ""}
-    form, err := r.Validate[DeleteReq]()
+    //form, err := r.Validate[DeleteReq]()
+    form, err := r.JSON[DeleteReq]()
     if err != nil {
         return web.Fail(err)
     }
