@@ -231,41 +231,4 @@ func List(r *web.Request) *web.Response {
         return web.Fail(err)
     }
     return web.JSON(map[string]string{"data": string(json1)})
-
-/*
-curl -X POST http://localhost:8888/api/chat_list \
-  -H "Content-Type: application/json" \
-  -d '{"table": "chat", "sql": "SELECT * FROM chat ORDER BY id DESC;"}'
-
-*/
-    /*
-    let items = db::query!("SELECT id, name FROM chats ORDER BY id DESC LIMIT 1000")
-        .select_result_sets()
-        .await?;    
-    projects, err := db.Select[ListData](
-        r, "select id, name from chats LIMIT 1000")
-    if err != nil {
-        return web.Fail(err)
-    }
-    fmt.Printf("projects.len=%v\n", len(projects))
-    var user_id int64 = 0
-    type OutItem struct {
-        Id string `json:"id"`
-        Name string `json:"name"`
-    }    
-    fmt.Printf("user_id=%v\n", user_id)
-    json2, err := json.Marshal(projects)
-    if err != nil {
-        fmt.Println("encode error:", err)
-        return web.Fail(err)
-    }
-    outData = OutputRes{Ret: 1, Message: "", Data: string(json2)}
-    json1, err := json.Marshal(outData)
-    if err != nil {
-        fmt.Println("encode error:", err)
-        return web.Fail(err)
-    }
-    return web.JSON(map[string]string{"data": string(json1)})
-
-    */
 }

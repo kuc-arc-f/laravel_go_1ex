@@ -270,39 +270,5 @@ func Delete(r *web.Request) *web.Response {
         return web.Fail(err)
     }
     return web.JSON(map[string]string{"data": string(json1)})
-
-/*
-    err = task.Run(r,
-        func(ctx context.Context) (err error) {
-            _, err = db.Exec(ctx, 
-            `DELETE FROM threads 
-            WHERE
-            id = ?`, 
-            req.Id)
-            if err != nil {
-                fmt.Printf("err%v\n", err)
-                return err
-            }
-            return err
-        },
-    )
-    if err != nil {
-        outData = OutputRes{Ret: -1, Message: "server error", Data: ""}
-        json1, err := json.Marshal(outData)
-        if err != nil {
-            fmt.Println("server error", err)
-            return web.Fail(err)
-        }
-        return web.JSON(map[string]string{"data": string(json1)})         
-    }
-    outData = OutputRes{Ret: 1, Message: "", Data: ""}
-    json1, err := json.Marshal(outData)
-    if err != nil {
-        fmt.Println("encode error:", err)
-        return web.Fail(err)
-    }
-    return web.JSON(map[string]string{"data": string(json1)})
-*/
-
 }
 
