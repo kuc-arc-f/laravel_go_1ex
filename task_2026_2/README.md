@@ -40,3 +40,7 @@ laravel migrate
 laravel dev
 ```
 ***
+### blog
+
+https://zenn.dev/knaka0209/scraps/6cf9861aff358d
+
