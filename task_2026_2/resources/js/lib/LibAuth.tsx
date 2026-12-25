@@ -3,7 +3,7 @@ import Config from "../config"
 const LibAuth = {
   logout: async function(){
     console.log("#logout")
-    document.cookie = `${Config.COOKIE_AUTH_2_KEY}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    document.cookie = `${Config.COOKIE_AUTH_1_KEY}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
     location.href = "/login";
   } ,  
 
