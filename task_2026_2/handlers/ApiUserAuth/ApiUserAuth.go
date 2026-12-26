@@ -191,6 +191,7 @@ func Add(r *web.Request) *web.Response {
         }
         return web.JSON(map[string]string{"data": string(json1)})        
     }  
+    
     hash, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
     if err != nil {
         outData = OutputRes{Ret: -1, Message: "server error", Data: ""}
@@ -201,19 +202,41 @@ func Add(r *web.Request) *web.Response {
         }
         return web.JSON(map[string]string{"data": string(json1)})         
     }
-    fmt.Printf("hash=%s\n", hash)
 	apiUrl := os.Getenv("API_URL")
-    apiPath := apiUrl + "/api/update"
-    fmt.Printf("apiPath=%s\n", apiPath)
-    sql_insert := fmt.Sprintf(`INSERT INTO user (name, email, password) VALUES ('%s', '%s', '%s')`, user.Name , email, hash)
-    fmt.Printf("sql_insert=%s\n", sql_insert)
-    bodyStr := fmt.Sprintf(`{"table": "temp", "sql":"%s"}`, sql_insert)
-    fmt.Printf("bodyStr=%s\n", bodyStr)
+    fmt.Printf("hash=%s\n", hash)
+    apiPath := apiUrl + "/api/user_get"  
+    fmt.Printf("apiPath=%s\n", apiPath)  
+    bodyStr := fmt.Sprintf(`{"email": "%s", "password":"%s"}`, email, user.Password)
     var cfg = Config{
         URL: apiPath,
         Body: bodyStr,
-    }    
+    } 
     retSend := postSend(cfg)
+    fmt.Printf("ret=%v \n", retSend.Ret)
+    fmt.Printf("Message=%v \n", retSend.Message)
+    fmt.Printf("Data=%v \n", retSend.Data)
+    if(retSend.Ret < 0){
+        fmt.Printf("error, ret=%v , msg=%v \n", retSend.Ret, retSend.Message)
+        outData = OutputRes{Ret: -1, Message: "error, email or password", Data: ""}
+        json1, err := json.Marshal(outData)
+        if err != nil {
+            fmt.Println("server error", err)
+            return web.Fail(err)
+        }
+        return web.JSON(map[string]string{"data": string(json1)})         
+    }    
+    //return web.Fail(err)
+    apiPath = apiUrl + "/api/update"
+    fmt.Printf("apiPath=%s\n", apiPath)
+    sql_insert := fmt.Sprintf(`INSERT INTO user (name, email, password) VALUES ('%s', '%s', '%s')`, user.Name , email, hash)
+    fmt.Printf("sql_insert=%s\n", sql_insert)
+    bodyStr = fmt.Sprintf(`{"table": "temp", "sql":"%s"}`, sql_insert)
+    fmt.Printf("bodyStr=%s\n", bodyStr)
+    cfg = Config{
+        URL: apiPath,
+        Body: bodyStr,
+    }    
+    retSend = postSend(cfg)
     fmt.Printf("ret=%v \n", retSend.Ret)
     if(retSend.Ret < 0){
         fmt.Printf("error, ret=%v , msg=%v \n", retSend.Ret, retSend.Message)
