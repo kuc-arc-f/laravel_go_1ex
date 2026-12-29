@@ -83,22 +83,17 @@ var errTooSoon = errors.New("otp requested too soon")
 
 func postSend(cfg Config) RetParam {
     // ボディ JSON をパース（バリデーション目的）
-    //var bodyObj map[string]any
-    //if err := json.Unmarshal([]byte(cfg.Body), &bodyObj); err != nil {
-    //   return RetParam{Ret: -1, Message:"body の JSON パース失敗",	Data:""}
-    //}
+    var bodyObj map[string]any
+    if err := json.Unmarshal([]byte(cfg.Body), &bodyObj); err != nil {
+       return RetParam{Ret: -1, Message:"body の JSON パース失敗",	Data:""}
+    }
     // ボディを再エンコード（コンパクト化）
-    //bodyBytes, err := json.Marshal(bodyObj)
-    /*
-    bodyBytes, err := json.Marshal(cfg.Body)
+    bodyBytes, err := json.Marshal(bodyObj)
     if err != nil {
        return RetParam{Ret: -1, Message:"body のエンコード失敗",	Data:""}
     }
-    */
-    bufStr := bytes.NewBufferString(cfg.Body)
     // リクエスト生成
-    //req, err := http.NewRequest(http.MethodPost, cfg.URL, bytes.NewReader(bodyBytes))
-    req, err := http.NewRequest(http.MethodPost, cfg.URL, bufStr)
+    req, err := http.NewRequest(http.MethodPost, cfg.URL, bytes.NewReader(bodyBytes))
     if err != nil {
        return RetParam{Ret: -1, Message:"リクエスト生成失敗",	Data:""}
     }
@@ -152,8 +147,10 @@ func Add(r *web.Request) *web.Response {
 	apiUrl := os.Getenv("API_URL")
     apiPath := apiUrl + "/api/update"
     fmt.Printf("apiPath=%s\n", apiPath)
+    replaced := strings.ReplaceAll(req.Body, "\n", "<br>")
     sql_insert := fmt.Sprintf(`INSERT INTO chat_post (chat_id, user_id, body) VALUES (%d, %d, '%s')`, 
-    req.ChatId, req.UserId, req.Body)
+    req.ChatId, req.UserId, replaced)
+
     fmt.Printf("sql_insert=%s\n", sql_insert)
     bodyStr := fmt.Sprintf(`{"table": "temp", "sql":"%s"}`, sql_insert)
     fmt.Printf("bodyStr=%s\n", bodyStr)
