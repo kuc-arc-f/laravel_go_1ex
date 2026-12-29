@@ -147,8 +147,9 @@ func Add(r *web.Request) *web.Response {
 	apiUrl := os.Getenv("API_URL")
     apiPath := apiUrl + "/api/update"
     fmt.Printf("apiPath=%s\n", apiPath)
+    replaced := strings.ReplaceAll(req.Body, "\n", "<br>")
     sql_insert := fmt.Sprintf(`INSERT INTO chat_post (chat_id, user_id, body) VALUES (%d, %d, '%s')`, 
-    req.ChatId, req.UserId, req.Body)
+    req.ChatId, req.UserId, replaced)
     fmt.Printf("sql_insert=%s\n", sql_insert)
     bodyStr := fmt.Sprintf(`{"table": "temp", "sql":"%s"}`, sql_insert)
     fmt.Printf("bodyStr=%s\n", bodyStr)

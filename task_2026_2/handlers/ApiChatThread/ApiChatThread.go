@@ -146,11 +146,12 @@ func Add(r *web.Request) *web.Response {
         return web.Fail(err)
     }
     fmt.Printf("body=%s\n", req.Body)
+    replaced := strings.ReplaceAll(req.Body, "\n", "<br>")    
 	apiUrl := os.Getenv("API_URL")
     apiPath := apiUrl + "/api/update"
     fmt.Printf("apiPath=%s\n", apiPath)
     sql_insert := fmt.Sprintf(`INSERT INTO thread (chat_id, user_id , chat_post_id, body) VALUES (%d, %d, %d, '%s')`,
-    req.ChatId, req.UserId, req.ChatPostId,req.Body)
+    req.ChatId, req.UserId, req.ChatPostId, replaced)
     fmt.Printf("sql_insert=%s\n", sql_insert)
     bodyStr := fmt.Sprintf(`{"table": "temp", "sql":"%s"}`, sql_insert)
     fmt.Printf("bodyStr=%s\n", bodyStr)
